@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Study in Rwanda</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   Study in Rwanda – Stylesheet
+   ═══════════════════════════════════════ */
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --gd:#1a3a2a;
+  --gm:#2d6a4f;
+  --gl:#52b788;
+  --or:#f4a261;
+  --go:#ffd166;
+  --wh:#ffffff;
+}
+
+html,body{width:100%;overflow-x:hidden}
+body{
+  font-family:'Cairo',sans-serif;
+  background:#0d1f17;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:20px;
+  min-height:100vh;
+}
+
+/* ═══ POSTER ═══ */
+.poster{width:100%;max-width:480px;border-radius:20px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,0.75);position:relative}
+.bg-img{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.bg-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,16,0.83) 0%,rgba(13,35,22,0.76) 40%,rgba(10,25,16,0.90) 100%);z-index:1}
+.poster-content{position:relative;z-index:2;padding:clamp(16px,4vw,24px);display:flex;flex-direction:column;gap:12px;padding-top:64px}
+
+/* Office badge */
+.office-badge{position:absolute;top:16px;left:16px;z-index:3;display:flex;align-items:center;gap:7px}
+.badge-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--gl),var(--gm));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 3px 10px rgba(82,183,136,0.4)}
+.badge-name{font-family:'Oswald',sans-serif;color:var(--wh);font-size:clamp(10px,2.8vw,12px);font-weight:700;letter-spacing:1px;line-height:1.2}
+.badge-sub{color:var(--gl);font-size:clamp(7px,2vw,9px);letter-spacing:1px}
+
+/* Info bar */
+.info-bar{background:rgba(255,255,255,0.07);border:1px solid rgba(82,183,136,0.35);border-radius:50px;padding:10px 18px;display:flex;align-items:center;gap:10px}
+.info-bar-icon{font-size:16px;flex-shrink:0}
+.info-bar-text{font-size:clamp(9px,2.5vw,11px);color:rgba(255,255,255,0.85);line-height:1.5;direction:rtl;text-align:right}
+.info-bar-text strong{color:var(--go);font-size:clamp(10px,2.8vw,12px);display:block;margin-bottom:1px}
+
+/* Title */
+.title-block{text-align:center;padding:4px 0}
+.title-divider{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px}
+.divider-line{flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(82,183,136,0.5))}
+.divider-line.flip{background:linear-gradient(to left,transparent,rgba(82,183,136,0.5))}
+.divider-dot{width:6px;height:6px;background:var(--gl);border-radius:50%}
+.main-title{font-family:'Oswald',sans-serif;font-size:clamp(28px,9vw,40px);font-weight:700;color:var(--or);letter-spacing:2px;text-shadow:0 0 30px rgba(244,162,97,0.4);line-height:1}
+.main-title span{color:var(--wh)}
+.subtitle{font-family:'Oswald',sans-serif;font-size:clamp(11px,3vw,14px);color:var(--gl);letter-spacing:3px;margin-top:5px}
+
+/* University rows */
+.unis-list{display:flex;flex-direction:column;gap:8px}
+.uni-row{display:flex;align-items:center;gap:10px}
+.uni-card{flex:1;background:linear-gradient(135deg,rgba(255,255,255,0.07),rgba(255,255,255,0.03));border:1px solid rgba(82,183,136,0.28);border-radius:12px;padding:clamp(10px,2.8vw,14px) clamp(12px,3vw,16px);transition:all 0.3s;cursor:pointer;text-decoration:none;display:flex;flex-direction:column;justify-content:center}
+.uni-card:hover{border-color:var(--gl);background:linear-gradient(135deg,rgba(82,183,136,0.12),rgba(82,183,136,0.04));transform:translateX(-3px)}
+.uni-name-en{font-family:'Oswald',sans-serif;font-size:clamp(12px,3.5vw,15px);font-weight:700;color:var(--wh);letter-spacing:0.5px;line-height:1.2}
+.uni-abbr{font-size:clamp(10px,2.8vw,12px);color:var(--gl);font-weight:600;margin-top:2px;direction:ltr}
+.pin-btn{width:clamp(36px,10vw,44px);height:clamp(36px,10vw,44px);flex-shrink:0;background:linear-gradient(135deg,var(--gm),#1a4a2e);border:1px solid rgba(82,183,136,0.4);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,5vw,22px);cursor:pointer;text-decoration:none;transition:all 0.3s;box-shadow:0 4px 14px rgba(82,183,136,0.2)}
+.pin-btn:hover{background:linear-gradient(135deg,var(--gl),var(--gm));transform:scale(1.08)}
+
+/* Bottom buttons */
+.bottom-section{display:flex;flex-direction:column;gap:6px}
+.buttons-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.action-btn{background:linear-gradient(135deg,var(--gm),#1a4a2e);border:1px solid rgba(82,183,136,0.45);border-radius:12px;padding:clamp(10px,2.8vw,14px) 8px;text-align:center;cursor:pointer;text-decoration:none;transition:all 0.3s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.action-btn:hover{border-color:var(--gl);box-shadow:0 6px 20px rgba(82,183,136,0.25);transform:translateY(-2px)}
+.action-btn-icon{font-size:18px}
+.action-btn-text{font-family:'Oswald',sans-serif;font-size:clamp(9px,2.5vw,11px);font-weight:700;color:var(--wh);letter-spacing:0.5px;line-height:1.3}
+.contact-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.contact-cell{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;background:rgba(0,0,0,0.3);border:1px solid rgba(82,183,136,0.15);border-radius:8px;text-decoration:none;transition:background 0.2s;min-width:0;overflow:hidden}
+.contact-cell:hover{background:rgba(82,183,136,0.1)}
+.contact-cell-icon{font-size:15px;flex-shrink:0}
+.contact-cell-info{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.contact-label{color:rgba(255,255,255,0.45);font-size:clamp(7px,1.8vw,8px);letter-spacing:1px;white-space:nowrap}
+.contact-value{color:var(--gl);font-size:clamp(8px,2.2vw,10px);font-weight:700;direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bottom-strip{height:4px;background:linear-gradient(90deg,var(--gl),var(--or),var(--go),var(--gl));background-size:200%;animation:shimmer 3s linear infinite}
+
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* ═══ MODAL SYSTEM ═══ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:1000;align-items:flex-start;justify-content:center;padding:16px;backdrop-filter:blur(6px);overflow-y:auto}
+.modal-overlay.active{display:flex}
+.modal-card{background:linear-gradient(135deg,#1a3a2a,#162d20);border:1px solid rgba(82,183,136,0.4);border-radius:20px;width:100%;max-width:480px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,0.7);animation:mIn 0.3s ease;overflow:hidden}
+
+@keyframes mIn{from{transform:scale(0.92);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* Modal header */
+.modal-hdr{background:linear-gradient(135deg,#0d2b1a,#1a4a2e);padding:16px 20px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(82,183,136,0.2);position:sticky;top:0;z-index:10}
+.mh-icon{font-size:28px;margin-bottom:3px}
+.mh-title{font-family:'Oswald',sans-serif;color:var(--or);font-size:clamp(16px,5vw,20px);font-weight:700}
+.mh-sub{color:var(--gl);font-size:clamp(9px,2.5vw,11px);letter-spacing:1px;margin-top:2px}
+.modal-close{width:34px;height:34px;min-width:34px;background:rgba(255,255,255,0.1);border:none;border-radius:8px;color:var(--wh);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.modal-close:hover{background:rgba(231,111,81,0.4)}
+.modal-body{padding:16px 20px;max-height:75vh;overflow-y:auto}
+.modal-ftr{background:#0a1a10;padding:12px 20px;text-align:center;border-top:1px solid rgba(82,183,136,0.2)}
+.modal-cta{color:var(--go);font-size:clamp(11px,3vw,13px);font-weight:700}
+
+/* Faculty cards inside modals */
+.fac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.fac-mini{background:rgba(255,255,255,0.05);border:1px solid rgba(82,183,136,0.2);border-radius:10px;padding:10px 8px 22px;text-align:center;position:relative;cursor:pointer;transition:all 0.3s}
+.fac-mini:hover{border-color:var(--gl);background:rgba(82,183,136,0.08)}
+.fac-mini-icon{font-size:22px;display:block;margin-bottom:5px}
+.fac-mini-name{color:var(--wh);font-size:clamp(9px,2.5vw,10px);font-weight:700;line-height:1.3;display:block}
+.fac-mini-en{color:var(--gl);font-size:8px;display:block;margin-top:2px;opacity:0.8}
+.fac-hint{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);background:var(--or);color:var(--wh);font-size:6.5px;padding:2px 5px;border-radius:8px;font-weight:700;white-space:nowrap}
+
+/* Spec items */
+.spec-group-title{color:var(--go);font-family:'Oswald',sans-serif;font-size:clamp(10px,2.8vw,12px);letter-spacing:2px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid rgba(255,209,102,0.2);margin-top:12px}
+.spec-list{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.spec-item{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.04);border:1px solid rgba(82,183,136,0.15);border-radius:8px;padding:8px 12px;gap:8px}
+.spec-ar{color:var(--wh);font-size:clamp(11px,3vw,13px);font-weight:600}
+.spec-en{color:var(--gl);font-size:clamp(9px,2.3vw,11px);font-family:'Oswald',sans-serif;direction:ltr;text-align:left;flex-shrink:0}
+.spec-dur{background:rgba(244,162,97,0.2);color:var(--or);font-size:9px;padding:1px 5px;border-radius:8px;white-space:nowrap;font-weight:700}
+.gold-item{border-color:rgba(255,209,102,0.2)!important;background:rgba(255,209,102,0.05)!important}
+.gold-item .spec-ar,.gold-item .spec-en{color:var(--go)!important}
+
+/* Info sections */
+.info-section-box{background:rgba(0,0,0,0.3);border:1px solid rgba(82,183,136,0.2);border-radius:12px;padding:14px;margin-bottom:10px}
+.info-box-title{color:var(--or);font-family:'Oswald',sans-serif;font-size:clamp(11px,3vw,13px);letter-spacing:2px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.info-list{display:flex;flex-direction:column;gap:6px}
+.info-item{display:flex;align-items:flex-start;gap:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(82,183,136,0.1);border-radius:8px;padding:8px 12px}
+.info-bullet{color:var(--gl);font-size:12px;flex-shrink:0;margin-top:2px}
+.info-text{color:rgba(255,255,255,0.85);font-size:clamp(10px,2.8vw,12px);line-height:1.5}
+
+/* Study in Rwanda modal */
+.study-section{margin-bottom:14px}
+.study-section-hdr{background:linear-gradient(135deg,rgba(82,183,136,0.15),rgba(82,183,136,0.05));border:1px solid rgba(82,183,136,0.3);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:all 0.3s}
+.study-section-hdr:hover{border-color:var(--gl)}
+.study-section-hdr-title{font-family:'Oswald',sans-serif;color:var(--go);font-size:clamp(11px,3vw,13px);letter-spacing:1px;display:flex;align-items:center;gap:8px}
+.study-section-arrow{color:var(--gl);font-size:14px;transition:transform 0.3s}
+.study-section-body{display:none;padding-top:8px}
+.study-section-body.open{display:block}
+.study-section-arrow.open{transform:rotate(180deg)}
+
+/* Office modal icons guide */
+.icons-guide{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.icon-guide-item{display:flex;align-items:flex-start;gap:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(82,183,136,0.15);border-radius:10px;padding:10px 12px}
+.ig-icon{font-size:24px;flex-shrink:0}
+.ig-info{}
+.ig-title{color:var(--go);font-weight:700;font-size:clamp(11px,3vw,13px);margin-bottom:3px}
+.ig-desc{color:rgba(255,255,255,0.75);font-size:clamp(10px,2.5vw,11px);line-height:1.5}
+.ig-note{color:var(--gl);font-size:clamp(9px,2.3vw,10px);margin-top:3px;font-style:italic}
+
+/* Services toggle */
+.services-toggle{background:linear-gradient(135deg,rgba(244,162,97,0.15),rgba(244,162,97,0.05));border:1px solid rgba(244,162,97,0.3);border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;transition:all 0.3s}
+.services-toggle:hover{border-color:var(--or)}
+.services-toggle-title{font-family:'Oswald',sans-serif;color:var(--or);font-size:clamp(11px,3vw,13px);letter-spacing:1px;display:flex;align-items:center;gap:6px}
+.services-body{display:none;padding-top:6px}
+.services-body.open{display:block}
+
+/* Gallery in modal */
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 0 12px}
+.gallery-grid .g-full{grid-column:1/-1}
+.gallery-img{width:100%;border-radius:8px;object-fit:cover;display:block;border:2px solid rgba(82,183,136,0.2);aspect-ratio:16/10;background:#0d2b1a}
+.gallery-img.tall{aspect-ratio:16/11}
+.g-caption{text-align:center;color:rgba(255,255,255,0.5);font-size:9px;margin-top:3px;letter-spacing:1px}
+
+/* Advantages button */
+.adv-btn{flex:1;background:linear-gradient(135deg,rgba(255,209,102,0.15),rgba(255,209,102,0.05));border:1px solid rgba(255,209,102,0.4);border-radius:8px;padding:7px 10px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-decoration:none;transition:all 0.3s;text-align:center}
+.adv-btn:hover{border-color:var(--go);background:linear-gradient(135deg,rgba(255,209,102,0.25),rgba(255,209,102,0.1))}
+.adv-btn-text{font-family:'Oswald',sans-serif;color:var(--go);font-size:clamp(9px,2.5vw,11px);font-weight:700;letter-spacing:0.5px;line-height:1.2}
+.adv-list{display:flex;flex-direction:column;gap:8px}
+.adv-item{display:flex;align-items:center;gap:10px;background:rgba(255,209,102,0.06);border:1px solid rgba(255,209,102,0.15);border-radius:10px;padding:10px 14px}
+.adv-icon{font-size:18px;flex-shrink:0}
+.adv-text{color:rgba(255,255,255,0.88);font-size:clamp(11px,3vw,13px);line-height:1.4}
+
+/* Sub-modal for specializations */
+.sub-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:2000;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px);overflow-y:auto}
+.sub-modal-overlay.active{display:flex}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════ MAIN POSTER ═══════════ -->
+<div class="poster">
+  <div class="bg-img" id="bgImg"></div>
+  <div class="bg-overlay"></div>
+  <div class="office-badge">
+    <div class="badge-icon">🎓</div>
+    <div>
+      <div class="badge-name">STUDYING IN RWANDA</div>
+      <div class="badge-sub">مكتب الدراسة في رواندا</div>
+    </div>
+  </div>
+
+  <div class="poster-content">
+    <!-- Info bar -->
+    <div class="info-bar">
+      <span class="info-bar-icon">🌍</span>
+      <div class="info-bar-text">
+        <strong>رواندا – بلد الألف تل 🏔️</strong>
+        شرق أفريقيا · آمنة · نامية بسرعة · التعليم بالإنجليزية · +31 جامعة
+      </div>
+    </div>
+
+    <!-- Title -->
+    <div class="title-block">
+      <div class="title-divider">
+        <div class="divider-line flip"></div>
+        <div class="divider-dot"></div>
+        <div class="divider-line"></div>
+      </div>
+      <div class="main-title"><span>Study in</span> Rwanda</div>
+      <div class="subtitle">الجامعات في رواندا</div>
+    </div>
+
+    <!-- University rows -->
+    <div class="unis-list">
+      <div class="uni-row">
+        <a class="uni-card" href="#" onclick="openModal(event,'ulk-main')">
+          <div class="uni-name-en">Kigali Independent University</div>
+          <div class="uni-abbr">ULK &nbsp;·&nbsp; Kigali, Rwanda</div>
+        </a>
+        <a class="pin-btn" href="https://maps.google.com/?q=Kigali+Independent+University+ULK+Rwanda" target="_blank">📍</a>
+      </div>
+      <div class="uni-row">
+        <a class="uni-card" href="#" onclick="openModal(event,'auca-main')">
+          <div class="uni-name-en">Adventist University of Central Africa</div>
+          <div class="uni-abbr">AUCA &nbsp;·&nbsp; Masoro, Kigali</div>
+        </a>
+        <a class="pin-btn" href="https://maps.google.com/?q=Adventist+University+Central+Africa+AUCA+Rwanda" target="_blank">📍</a>
+      </div>
+      <div class="uni-row">
+        <a class="uni-card" href="#" onclick="openModal(event,'unilak-main')">
+          <div class="uni-name-en">University of Lay Adventists of Kigali</div>
+          <div class="uni-abbr">UNILAK &nbsp;·&nbsp; Kigali, Rwanda</div>
+        </a>
+        <a class="pin-btn" href="https://maps.google.com/?q=UNILAK+University+Lay+Adventists+Kigali+Rwanda" target="_blank">📍</a>
+      </div>
+      <div class="uni-row">
+        <a class="uni-card" href="#" onclick="openModal(event,'ines-main')">
+          <div class="uni-name-en">Institute of Applied Sciences</div>
+          <div class="uni-abbr">INES-Ruhengeri &nbsp;·&nbsp; Musanze, Rwanda</div>
+        </a>
+        <a class="pin-btn" href="https://maps.google.com/?q=INES+Ruhengeri+Institute+Applied+Sciences+Rwanda" target="_blank">📍</a>
+      </div>
+    </div>
+
+    <!-- Bottom buttons -->
+    <div class="bottom-section">
+      <div class="buttons-row">
+        <a class="action-btn" href="#" onclick="openModal(event,'study-rw')">
+          <span class="action-btn-icon">🎓</span>
+          <div class="action-btn-text">تفاصيل الدراسة<br>في رواندا</div>
+        </a>
+        <a class="action-btn" href="#" onclick="openModal(event,'office')">
+          <span class="action-btn-icon">📋</span>
+          <div class="action-btn-text">تفاصيل<br>هذا المكتب</div>
+        </a>
+      </div>
+      <div class="contact-row">
+        <a class="contact-cell" href="https://wa.me/250792867643" target="_blank">
+          <span class="contact-cell-icon">💬</span>
+          <div class="contact-cell-info">
+            <span class="contact-label">WhatsApp</span>
+            <span class="contact-value">+250 792 867 643</span>
+          </div>
+        </a>
+        <a class="contact-cell" href="mailto:StudyinRwanda250@gmail.com">
+          <span class="contact-cell-icon">📧</span>
+          <div class="contact-cell-info">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">StudyinRwanda250@gmail.com</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Note below contacts -->
+      <div style="text-align:center;margin-top:4px;padding:7px 10px;background:rgba(0,0,0,0.25);border:1px solid rgba(82,183,136,0.15);border-radius:8px">
+        <span style="color:var(--gl);font-size:clamp(8px,2.3vw,10px);line-height:1.6">
+          📌 اضغط على الرقم للتواصل المباشر عبر الواتساب مع المكتب للتقديم أو الاستفسارات
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-strip"></div>
+</div>
+
+
+<!-- ═══════════ ULK MODAL ═══════════ -->
+<div class="modal-overlay" id="modal-ulk-main">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div>
+        <div class="mh-icon">🎓</div>
+        <div class="mh-title">ULK – Kigali Independent University</div>
+        <div class="mh-sub">KIGALI INDEPENDENT UNIVERSITY · كيغالي، رواندا</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('ulk-main')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
+        <div style="display:flex;gap:8px;flex-shrink:0">
+          <a href="#" onclick="openSubModal(event,'ulk-gallery')" style="width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;border:1px solid rgba(82,183,136,0.2)">📷</a>
+          <a href="https://wa.me/250792867643" target="_blank" style="width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;border:1px solid rgba(82,183,136,0.2)">💬</a>
+          <a href="https://ulk.ac.rw" target="_blank" style="width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;border:1px solid rgba(82,183,136,0.2)">🌐</a>
+        </div>
+        <a class="adv-btn" href="#" onclick="openSubModal(event,'ulk-adv')">
+          <span>⭐</span><div class="adv-btn-text">مزايا الجامعة</div>
+        </a>
+      </div>
+      <div class="fac-grid">
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'ulk-econ')">
+          <span class="fac-mini-icon">📊</span>
+          <span class="fac-mini-name">الاقتصاد وإدارة الأعمال</span>
+          <span class="fac-mini-en">Economics & Business</span>
+          <div class="fac-hint">التخصصات</div>
+        </a>
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'ulk-social')">
+          <span class="fac-mini-icon">🌍</span>
+          <span class="fac-mini-name">العلوم الاجتماعية</span>
+          <span class="fac-mini-en">Social Sciences</span>
+          <div class="fac-hint">التخصصات</div>
+        </a>
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'ulk-law')">
+          <span class="fac-mini-icon">⚖️</span>
+          <span class="fac-mini-name">القانون</span>
+          <span class="fac-mini-en">Faculty of Law</span>
+          <div class="fac-hint">التخصصات</div>
+        </a>
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'ulk-sci')">
+          <span class="fac-mini-icon">💻</span>
+          <span class="fac-mini-name">العلوم والتكنولوجيا</span>
+          <span class="fac-mini-en">Science & Tech</span>
+          <div class="fac-hint">التخصصات</div>
+        </a>
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'ulk-tech')">
+          <span class="fac-mini-icon">🔧</span>
+          <span class="fac-mini-name">المعهد التقني</span>
+          <span class="fac-mini-en">Technical Institute</span>
+          <div class="fac-hint">التخصصات</div>
+        </a>
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'ulk-eng')">
+          <span class="fac-mini-icon">🏗️</span>
+          <span class="fac-mini-name">معهد الهندسة</span>
+          <span class="fac-mini-en">Engineering</span>
+          <div class="fac-hint">التخصصات</div>
+        </a>
+      </div>
+      <div style="background:linear-gradient(135deg,var(--gm),#1a4a2e);border-radius:10px;padding:10px 14px;text-align:center;margin-bottom:10px">
+        <span style="color:var(--go);font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px">💰 الرسوم الدراسية: </span>
+        <span style="color:var(--wh);font-family:'Oswald',sans-serif;font-size:18px;font-weight:700">من <span style="color:var(--or)">$500</span> – <span style="color:var(--or)">$800</span></span>
+        <span style="color:rgba(255,255,255,0.6);font-size:10px"> / السنة</span>
+      </div>
+    </div>
+    <div class="modal-ftr"><div class="modal-cta">📱 للتسجيل: واتساب 0792867643 &nbsp;|&nbsp; 🌐 ulk.ac.rw</div></div>
+  </div>
+</div>
+
+<!-- ULK Sub-modals -->
+<div class="sub-modal-overlay" id="submodal-ulk-gallery">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div><div class="mh-icon">📷</div><div class="mh-title">صور جامعة ULK</div></div>
+      <button class="modal-close" onclick="closeSubModal('ulk-gallery')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="gallery-grid">
+        <div class="g-full"><img class="gallery-img tall" src="https://ulk.ac.rw/wp-content/uploads/2016/03/ULK-Masters-building-e1503077038926.jpg" onerror="this.style.background='#1a3a2a'" alt="ULK"/><div class="g-caption">المبنى الرئيسي للإدارة</div></div>
+        <div><img class="gallery-img" src="https://ulk.ac.rw/wp-content/uploads/2016/06/ULK-Gisenyi-Campus-1.jpg" onerror="this.style.background='#1a3a2a'" alt=""/><div class="g-caption">حرم جيسيني</div></div>
+        <div><img class="gallery-img" src="https://ulk.ac.rw/wp-content/uploads/2015/06/Digital_Lab_GSS_Students_Visit_ULK_Kigali_2.jpg" onerror="this.style.background='#1a3a2a'" alt=""/><div class="g-caption">المكتبة الرقمية</div></div>
+        <div><img class="gallery-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Kigali_Independent_University_%28ULK%29.jpg/640px-Kigali_Independent_University_%28ULK%29.jpg" onerror="this.style.background='#1a3a2a'" alt=""/><div class="g-caption">الحرم الجامعي</div></div>
+        <div><img class="gallery-img" src="https://ulk.ac.rw/wp-content/uploads/2016/06/imageedit_1_4457785095.png" style="object-fit:contain;background:#0d2b1a;padding:10px" alt=""/><div class="g-caption">شعار الجامعة</div></div>
+      </div>
+    </div>
+    <div class="modal-ftr"><div class="modal-cta">🌐 <a href="https://ulk.ac.rw" target="_blank" style="color:var(--go);text-decoration:none">ulk.ac.rw</a></div></div>
+  </div>
+</div>
+<div class="sub-modal-overlay" id="submodal-ulk-econ"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">📊</div><div class="mh-title">الاقتصاد وإدارة الأعمال</div></div><button class="modal-close" onclick="closeSubModal('ulk-econ')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">الاقتصاد</span><span class="spec-en">Economics</span></div><div class="spec-item"><span class="spec-ar">المحاسبة</span><span class="spec-en">Accounting</span></div><div class="spec-item"><span class="spec-ar">التمويل</span><span class="spec-en">Finance</span></div><div class="spec-item"><span class="spec-ar">الإدارة</span><span class="spec-en">Management</span></div><div class="spec-item"><span class="spec-ar">التسويق</span><span class="spec-en">Marketing</span></div><div class="spec-item"><span class="spec-ar">ريادة الأعمال وإدارة المشاريع</span><span class="spec-en">Entrepreneurship</span></div><div class="spec-item"><span class="spec-ar">الاقتصاد المالي</span><span class="spec-en">Financial Economics</span></div><div class="spec-item"><span class="spec-ar">الاقتصاد الدولي</span><span class="spec-en">International Econ.</span></div><div class="spec-item"><span class="spec-ar">الإدارة العقارية</span><span class="spec-en">Real Estate Mgmt</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-ulk-social"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">🌍</div><div class="mh-title">العلوم الاجتماعية</div></div><button class="modal-close" onclick="closeSubModal('ulk-social')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">العلاقات الدولية</span><span class="spec-en">International Relations</span></div><div class="spec-item"><span class="spec-ar">علم الاجتماع</span><span class="spec-en">Sociology</span></div><div class="spec-item"><span class="spec-ar">دراسات التنمية</span><span class="spec-en">Development Studies</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-ulk-law"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">⚖️</div><div class="mh-title">كلية القانون</div></div><button class="modal-close" onclick="closeSubModal('ulk-law')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">القانون العام</span><span class="spec-en">Public Law</span></div><div class="spec-item"><span class="spec-ar">القانون الخاص</span><span class="spec-en">Private Law</span></div><div class="spec-item"><span class="spec-ar">القانون الدولي</span><span class="spec-en">International Law</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-ulk-sci"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">💻</div><div class="mh-title">العلوم والتكنولوجيا</div></div><button class="modal-close" onclick="closeSubModal('ulk-sci')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">علوم الحاسوب</span><span class="spec-en">Computer Science</span></div><div class="spec-item"><span class="spec-ar">هندسة البرمجيات</span><span class="spec-en">Software Engineering</span></div><div class="spec-item"><span class="spec-ar">الشبكات</span><span class="spec-en">Networking</span></div><div class="spec-item"><span class="spec-ar">علم البيانات</span><span class="spec-en">Data Science</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-ulk-tech"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">🔧</div><div class="mh-title">المعهد التقني</div></div><button class="modal-close" onclick="closeSubModal('ulk-tech')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">الإلكترونيات والاتصالات</span><span class="spec-en">Electronics & Telecom</span></div><div class="spec-item"><span class="spec-ar">التكنولوجيا الكهربائية</span><span class="spec-en">Electrical Technology</span></div><div class="spec-item"><span class="spec-ar">هندسة المساحة</span><span class="spec-en">Land Surveying</span></div><div class="spec-item"><span class="spec-ar">تكنولوجيا البناء</span><span class="spec-en">Construction Tech</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-ulk-eng"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">🏗️</div><div class="mh-title">معهد الهندسة</div></div><button class="modal-close" onclick="closeSubModal('ulk-eng')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">هندسة كهربائية</span><span class="spec-en">Electrical Engineering</span></div><div class="spec-item"><span class="spec-ar">هندسة مدنية</span><span class="spec-en">Civil Engineering</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-ulk-adv">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div><div class="mh-icon">⭐</div><div class="mh-title">مزايا جامعة ULK</div><div class="mh-sub">KIGALI INDEPENDENT UNIVERSITY</div></div>
+      <button class="modal-close" onclick="closeSubModal('ulk-adv')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="adv-list">
+        <div class="adv-item"><span class="adv-icon">🌍</span><span class="adv-text">جامعة معترف بها دولياً</span></div>
+        <div class="adv-item"><span class="adv-icon">🇬🇧</span><span class="adv-text">تدريس باللغة الإنجليزية بالكامل</span></div>
+        <div class="adv-item"><span class="adv-icon">🌐</span><span class="adv-text">بيئة دولية متنوعة وطلاب من دول مختلفة</span></div>
+        <div class="adv-item"><span class="adv-icon">💰</span><span class="adv-text">رسوم دراسية منخفضة تبدأ من $500 / السنة</span></div>
+        <div class="adv-item"><span class="adv-icon">🏠</span><span class="adv-text">مساكن طلابية متاحة داخل الحرم</span></div>
+        <div class="adv-item"><span class="adv-icon">📚</span><span class="adv-text">6 كليات ومعاهد بتخصصات متنوعة</span></div>
+        <div class="adv-item"><span class="adv-icon">📍</span><span class="adv-text">موقع مميز في قلب كيغالي – رواندا</span></div>
+      </div>
+    </div>
+    <div class="modal-ftr"><div class="modal-cta">📱 للتسجيل: واتساب 0792867643</div></div>
+  </div>
+</div>
+
+
+<!-- ═══════════ AUCA MODAL ═══════════ -->
+<div class="modal-overlay" id="modal-auca-main">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div><div class="mh-icon">🎓</div><div class="mh-title">AUCA – Adventist Univ. of Central Africa</div><div class="mh-sub">ماسورو – كيغالي، رواندا · تأسست 1978</div></div>
+      <button class="modal-close" onclick="closeModal('auca-main')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
+        <div style="display:flex;gap:8px;flex-shrink:0">
+          <a href="#" onclick="openSubModal(event,'auca-gallery')" style="width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;border:1px solid rgba(82,183,136,0.2)">📷</a>
+          <a href="https://wa.me/250792867643" target="_blank" style="width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;border:1px solid rgba(82,183,136,0.2)">💬</a>
+          <a href="https://auca.ac.rw" target="_blank" style="width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;border:1px solid rgba(82,183,136,0.2)">🌐</a>
+        </div>
+        <a class="adv-btn" href="#" onclick="openSubModal(event,'auca-adv')">
+          <span>⭐</span><div class="adv-btn-text">مزايا الجامعة</div>
+        </a>
+      </div>
+      <div class="fac-grid">
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'auca-biz')"><span class="fac-mini-icon">📊</span><span class="fac-mini-name">إدارة الأعمال</span><span class="fac-mini-en">Business Admin</span><div class="fac-hint">التخصصات</div></a>
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'auca-it')"><span class="fac-mini-icon">💻</span><span class="fac-mini-name">تكنولوجيا المعلومات</span><span class="fac-mini-en">Info Technology</span><div class="fac-hint">التخصصات</div></a>
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'auca-health')"><span class="fac-mini-icon">🏥</span><span class="fac-mini-name">العلوم الصحية</span><span class="fac-mini-en">Health Sciences</span><div class="fac-hint">التخصصات</div></a>
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'auca-masters')" style="grid-column:1/-1;padding:10px"><span class="fac-mini-icon">🎓</span><span class="fac-mini-name">برامج الماجستير</span><span class="fac-mini-en">MBA · Master of Education · Intl. Development</span><div class="fac-hint">التفاصيل</div></a>
+      </div>
+      <div style="background:linear-gradient(135deg,var(--gm),#1a4a2e);border-radius:10px;padding:10px 14px;text-align:center">
+        <span style="color:var(--go);font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px">💰 الرسوم: </span>
+        <span style="color:var(--wh);font-family:'Oswald',sans-serif;font-size:18px;font-weight:700">من <span style="color:var(--or)">$700</span> – <span style="color:var(--or)">$1,200</span></span>
+        <span style="color:rgba(255,255,255,0.6);font-size:10px"> / السنة</span>
+      </div>
+    </div>
+    <div class="modal-ftr"><div class="modal-cta">📱 0792867643 &nbsp;|&nbsp; 🌐 auca.ac.rw</div></div>
+  </div>
+</div>
+<div class="sub-modal-overlay" id="submodal-auca-gallery"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">📷</div><div class="mh-title">صور جامعة AUCA</div></div><button class="modal-close" onclick="closeSubModal('auca-gallery')">✕</button></div><div class="modal-body"><div class="gallery-grid"><div class="g-full"><img class="gallery-img tall" src="https://encyclopedia.adventist.org/files/article-images/7F6U/Gishushu_campus_of_AUCA.jpg" onerror="this.style.background='#1a3a2a'" alt="AUCA"/><div class="g-caption">حرم جيشوشو – كيغالي</div></div><div><img class="gallery-img" src="https://encyclopedia.adventist.org/files/article-images/7F6U/AUCA_campus.jpg" onerror="this.style.background='#1a3a2a'" alt=""/><div class="g-caption">الحرم الرئيسي ماسورو</div></div><div><img class="gallery-img" src="https://auca.ac.rw/wp-content/uploads/2021/auca-logo.png" style="object-fit:contain;background:#0d2b1a;padding:10px" alt=""/><div class="g-caption">شعار الجامعة</div></div></div></div><div class="modal-ftr"><div class="modal-cta">🌐 <a href="https://auca.ac.rw" target="_blank" style="color:var(--go);text-decoration:none">auca.ac.rw</a></div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-auca-biz"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">📊</div><div class="mh-title">إدارة الأعمال</div></div><button class="modal-close" onclick="closeSubModal('auca-biz')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">المحاسبة</span><span class="spec-en">Accounting</span></div><div class="spec-item"><span class="spec-ar">الإدارة</span><span class="spec-en">Management</span></div><div class="spec-item"><span class="spec-ar">التمويل</span><span class="spec-en">Finance</span></div><div class="spec-item"><span class="spec-ar">التسويق</span><span class="spec-en">Marketing</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-auca-it"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">💻</div><div class="mh-title">تكنولوجيا المعلومات</div></div><button class="modal-close" onclick="closeSubModal('auca-it')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">إدارة المعلومات</span><span class="spec-en">Information Management</span></div><div class="spec-item"><span class="spec-ar">هندسة البرمجيات</span><span class="spec-en">Software Engineering</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-auca-health"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">🏥</div><div class="mh-title">العلوم الصحية</div></div><button class="modal-close" onclick="closeSubModal('auca-health')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">التمريض</span><span class="spec-en">Nursing</span></div><div class="spec-item"><span class="spec-ar">الطب البشري</span><span class="spec-en">Doctor of Medicine (MD)</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-auca-masters"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">🎓</div><div class="mh-title">برامج الماجستير</div></div><button class="modal-close" onclick="closeSubModal('auca-masters')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item gold-item"><span class="spec-ar">إدارة الأعمال</span><span class="spec-en">MBA</span></div><div class="spec-item gold-item"><span class="spec-ar">ماجستير التربية</span><span class="spec-en">Master of Education</span></div><div class="spec-item gold-item"><span class="spec-ar">التنمية والإدارة الدولية</span><span class="spec-en">Intl. Development Mgmt</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-auca-adv">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div><div class="mh-icon">⭐</div><div class="mh-title">مزايا جامعة AUCA</div><div class="mh-sub">ADVENTIST UNIVERSITY OF CENTRAL AFRICA</div></div>
+      <button class="modal-close" onclick="closeSubModal('auca-adv')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="adv-list">
+        <div class="adv-item"><span class="adv-icon">🏛️</span><span class="adv-text">أقدم جامعة خاصة في رواندا – تأسست 1978</span></div>
+        <div class="adv-item"><span class="adv-icon">🏫</span><span class="adv-text">3 حرمات جامعية: ماسورو، جيشوشو، ونغوما</span></div>
+        <div class="adv-item"><span class="adv-icon">🏥</span><span class="adv-text">كلية طب ASOME معتمدة – من أرقى كليات الطب في أفريقيا الوسطى والشرقية</span></div>
+        <div class="adv-item"><span class="adv-icon">🇬🇧</span><span class="adv-text">تدريس باللغة الإنجليزية بالكامل</span></div>
+        <div class="adv-item"><span class="adv-icon">✝️</span><span class="adv-text">بيئة مسيحية دولية آمنة ومنظمة</span></div>
+        <div class="adv-item"><span class="adv-icon">🎓</span><span class="adv-text">برامج بكالوريوس وماجستير متنوعة (MBA، تربية، تنمية دولية)</span></div>
+        <div class="adv-item"><span class="adv-icon">💰</span><span class="adv-text">رسوم تبدأ من $700 / السنة</span></div>
+      </div>
+    </div>
+    <div class="modal-ftr"><div class="modal-cta">📱 للتسجيل: واتساب 0792867643</div></div>
+  </div>
+</div>
+
+
+<!-- ═══════════ UNILAK MODAL ═══════════ -->
+<div class="modal-overlay" id="modal-unilak-main">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div><div class="mh-icon">🎓</div><div class="mh-title">UNILAK</div><div class="mh-sub">UNIVERSITY OF LAY ADVENTISTS OF KIGALI · كيغالي</div></div>
+      <button class="modal-close" onclick="closeModal('unilak-main')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
+        <div style="display:flex;gap:8px;flex-shrink:0">
+          <a href="#" onclick="openSubModal(event,'unilak-gallery')" style="width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;border:1px solid rgba(82,183,136,0.2)">📷</a>
+          <a href="https://wa.me/250792867643" target="_blank" style="width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;border:1px solid rgba(82,183,136,0.2)">💬</a>
+          <a href="https://site.unilak.ac.rw" target="_blank" style="width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;border:1px solid rgba(82,183,136,0.2)">🌐</a>
+        </div>
+        <a class="adv-btn" href="#" onclick="openSubModal(event,'unilak-adv')">
+          <span>⭐</span><div class="adv-btn-text">مزايا الجامعة</div>
+        </a>
+      </div>
+      <div class="fac-grid">
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'unilak-sci')"><span class="fac-mini-icon">💻</span><span class="fac-mini-name">العلوم والتكنولوجيا</span><span class="fac-mini-en">Science & Tech</span><div class="fac-hint">التخصصات</div></a>
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'unilak-law')"><span class="fac-mini-icon">⚖️</span><span class="fac-mini-name">القانون</span><span class="fac-mini-en">Faculty of Law</span><div class="fac-hint">التخصصات</div></a>
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'unilak-econ')"><span class="fac-mini-icon">📊</span><span class="fac-mini-name">الاقتصاد والأعمال</span><span class="fac-mini-en">Economics & Business</span><div class="fac-hint">التخصصات</div></a>
+      </div>
+      <div style="background:linear-gradient(135deg,var(--gm),#1a4a2e);border-radius:10px;padding:10px 14px;text-align:center">
+        <span style="color:var(--go);font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px">💰 الرسوم: </span>
+        <span style="color:var(--wh);font-family:'Oswald',sans-serif;font-size:18px;font-weight:700">من <span style="color:var(--or)">$500</span> – <span style="color:var(--or)">$800</span></span>
+        <span style="color:rgba(255,255,255,0.6);font-size:10px"> / السنة</span>
+      </div>
+    </div>
+    <div class="modal-ftr"><div class="modal-cta">📱 0792867643 &nbsp;|&nbsp; 🌐 site.unilak.ac.rw</div></div>
+  </div>
+</div>
+<div class="sub-modal-overlay" id="submodal-unilak-gallery"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">📷</div><div class="mh-title">صور جامعة UNILAK</div></div><button class="modal-close" onclick="closeSubModal('unilak-gallery')">✕</button></div><div class="modal-body"><div class="gallery-grid"><div class="g-full"><img class="gallery-img tall" src="https://site.unilak.ac.rw/wp-content/uploads/2021/07/cropped-cropped-new_logo1.png" style="object-fit:contain;background:#0d2b1a;padding:20px" alt="UNILAK"/><div class="g-caption">شعار جامعة UNILAK</div></div><div><img class="gallery-img" src="https://site.unilak.ac.rw/wp-content/uploads/2021/07/UNILAKMain.jpg" onerror="this.style.background='#1a3a2a'" alt=""/><div class="g-caption">الحرم الرئيسي</div></div><div><img class="gallery-img" src="https://site.unilak.ac.rw/wp-content/uploads/2021/07/rwamagana.jpg" onerror="this.style.background='#1a3a2a'" alt=""/><div class="g-caption">حرم رواماغانا</div></div></div></div><div class="modal-ftr"><div class="modal-cta">🌐 <a href="https://site.unilak.ac.rw" target="_blank" style="color:var(--go);text-decoration:none">site.unilak.ac.rw</a></div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-unilak-sci"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">💻</div><div class="mh-title">العلوم والتكنولوجيا</div></div><button class="modal-close" onclick="closeSubModal('unilak-sci')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">هندسة البرمجيات</span><span class="spec-en">Software Engineering</span></div><div class="spec-item"><span class="spec-ar">تقنية المعلومات</span><span class="spec-en">Information Technology</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-unilak-law"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">⚖️</div><div class="mh-title">كلية القانون</div></div><button class="modal-close" onclick="closeSubModal('unilak-law')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">القانون العام</span><span class="spec-en">Public Law</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-unilak-econ"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">📊</div><div class="mh-title">الاقتصاد والأعمال</div></div><button class="modal-close" onclick="closeSubModal('unilak-econ')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">المحاسبة</span><span class="spec-en">Accounting</span></div><div class="spec-item"><span class="spec-ar">الاقتصاد</span><span class="spec-en">Economics</span></div><div class="spec-item"><span class="spec-ar">التمويل</span><span class="spec-en">Finance</span></div><div class="spec-item"><span class="spec-ar">إدارة التعاونيات والمحاسبة</span><span class="spec-en">Cooperatives Mgmt</span></div><div class="spec-item"><span class="spec-ar">التسويق وإدارة الموارد البشرية</span><span class="spec-en">Marketing & HRM</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-unilak-adv">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div><div class="mh-icon">⭐</div><div class="mh-title">مزايا جامعة UNILAK</div><div class="mh-sub">UNIVERSITY OF LAY ADVENTISTS OF KIGALI</div></div>
+      <button class="modal-close" onclick="closeSubModal('unilak-adv')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="adv-list">
+        <div class="adv-item"><span class="adv-icon">🌍</span><span class="adv-text">جامعة معترف بها دولياً</span></div>
+        <div class="adv-item"><span class="adv-icon">🇬🇧</span><span class="adv-text">تدريس باللغة الإنجليزية بالكامل</span></div>
+        <div class="adv-item"><span class="adv-icon">🏫</span><span class="adv-text">3 حرمات جامعية: كيغالي، رواماغانا، نيانزا</span></div>
+        <div class="adv-item"><span class="adv-icon">💰</span><span class="adv-text">رسوم دراسية منخفضة تبدأ من $500 / السنة</span></div>
+        <div class="adv-item"><span class="adv-icon">🏠</span><span class="adv-text">مساكن طلابية متاحة</span></div>
+        <div class="adv-item"><span class="adv-icon">🌐</span><span class="adv-text">بيئة دولية متنوعة</span></div>
+        <div class="adv-item"><span class="adv-icon">📚</span><span class="adv-text">برامج بكالوريوس وماجستير (MBA وغيرها)</span></div>
+      </div>
+    </div>
+    <div class="modal-ftr"><div class="modal-cta">📱 للتسجيل: واتساب 0792867643</div></div>
+  </div>
+</div>
+
+
+<!-- ═══════════ INES MODAL ═══════════ -->
+<div class="modal-overlay" id="modal-ines-main">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div><div class="mh-icon">🎓</div><div class="mh-title">INES-Ruhengeri</div><div class="mh-sub">INSTITUTE OF APPLIED SCIENCES · موزانسي، رواندا</div></div>
+      <button class="modal-close" onclick="closeModal('ines-main')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
+        <div style="display:flex;gap:8px;flex-shrink:0">
+          <a href="#" onclick="openSubModal(event,'ines-gallery')" style="width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;border:1px solid rgba(82,183,136,0.2)">📷</a>
+          <a href="https://wa.me/250792867643" target="_blank" style="width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;border:1px solid rgba(82,183,136,0.2)">💬</a>
+          <a href="https://www.ines.ac.rw" target="_blank" style="width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;border:1px solid rgba(82,183,136,0.2)">🌐</a>
+        </div>
+        <a class="adv-btn" href="#" onclick="openSubModal(event,'ines-adv')">
+          <span>⭐</span><div class="adv-btn-text">مزايا الجامعة</div>
+        </a>
+      </div>
+      <div class="fac-grid">
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'ines-eng')"><span class="fac-mini-icon">🏗️</span><span class="fac-mini-name">الهندسة</span><span class="fac-mini-en">Engineering</span><div class="fac-hint">التخصصات</div></a>
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'ines-tech')"><span class="fac-mini-icon">💻</span><span class="fac-mini-name">التكنولوجيا</span><span class="fac-mini-en">Technology/IT</span><div class="fac-hint">التخصصات</div></a>
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'ines-law')"><span class="fac-mini-icon">⚖️</span><span class="fac-mini-name">القانون</span><span class="fac-mini-en">Law</span><div class="fac-hint">التخصصات</div></a>
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'ines-edu')"><span class="fac-mini-icon">📚</span><span class="fac-mini-name">التربية واللغات</span><span class="fac-mini-en">Education</span><div class="fac-hint">التخصصات</div></a>
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'ines-econ')"><span class="fac-mini-icon">📊</span><span class="fac-mini-name">الاقتصاد</span><span class="fac-mini-en">Economics</span><div class="fac-hint">التخصصات</div></a>
+        <a class="fac-mini" href="#" onclick="openSubModal(event,'ines-sci')"><span class="fac-mini-icon">🔬</span><span class="fac-mini-name">العلوم التطبيقية</span><span class="fac-mini-en">Applied Sciences</span><div class="fac-hint">التخصصات</div></a>
+      </div>
+      <div style="background:linear-gradient(135deg,var(--gm),#1a4a2e);border-radius:10px;padding:10px 14px;text-align:center">
+        <span style="color:var(--go);font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px">💰 الرسوم: </span>
+        <span style="color:var(--wh);font-family:'Oswald',sans-serif;font-size:18px;font-weight:700">من <span style="color:var(--or)">$500</span> – <span style="color:var(--or)">$1,200</span></span>
+        <span style="color:rgba(255,255,255,0.6);font-size:10px"> / السنة</span>
+      </div>
+    </div>
+    <div class="modal-ftr"><div class="modal-cta">📱 0792867643 &nbsp;|&nbsp; 🌐 ines.ac.rw</div></div>
+  </div>
+</div>
+<div class="sub-modal-overlay" id="submodal-ines-gallery"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">📷</div><div class="mh-title">صور جامعة INES</div></div><button class="modal-close" onclick="closeSubModal('ines-gallery')">✕</button></div><div class="modal-body"><div class="gallery-grid"><div class="g-full"><img class="gallery-img tall" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/INES_Ruhengeri.jpg/640px-INES_Ruhengeri.jpg" onerror="this.style.background='#1a3a2a'" alt="INES"/><div class="g-caption">الحرم الرئيسي – موزانسي</div></div><div><img class="gallery-img" src="https://www.ines.ac.rw/wp-content/uploads/2021/07/ines-lab.jpg" onerror="this.style.background='#1a3a2a'" alt=""/><div class="g-caption">المختبرات</div></div><div><img class="gallery-img" src="https://www.ines.ac.rw/wp-content/uploads/2021/07/ines-library.jpg" onerror="this.style.background='#1a3a2a'" alt=""/><div class="g-caption">المكتبة</div></div></div></div><div class="modal-ftr"><div class="modal-cta">🌐 <a href="https://www.ines.ac.rw" target="_blank" style="color:var(--go);text-decoration:none">www.ines.ac.rw</a></div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-ines-eng"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">🏗️</div><div class="mh-title">كلية الهندسة</div></div><button class="modal-close" onclick="closeSubModal('ines-eng')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">هندسة معمارية</span><span class="spec-dur">5 سنوات</span></div><div class="spec-item"><span class="spec-ar">هندسة مدنية</span><span class="spec-dur">4 سنوات</span></div><div class="spec-item"><span class="spec-ar">هندسة المياه</span><span class="spec-dur">4 سنوات</span></div><div class="spec-item"><span class="spec-ar">المساحة</span><span class="spec-dur">4 سنوات</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-ines-tech"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">💻</div><div class="mh-title">كلية التكنولوجيا</div></div><button class="modal-close" onclick="closeSubModal('ines-tech')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">هندسة البرمجيات</span><span class="spec-dur">3 سنوات</span></div><div class="spec-item"><span class="spec-ar">هندسة الشبكات</span><span class="spec-dur">3 سنوات</span></div><div class="spec-item"><span class="spec-ar">تقنية المعلومات الصناعية</span><span class="spec-dur">3 سنوات</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-ines-law"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">⚖️</div><div class="mh-title">كلية القانون</div></div><button class="modal-close" onclick="closeSubModal('ines-law')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">القانون</span><span class="spec-dur">3 سنوات</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-ines-edu"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">📚</div><div class="mh-title">التربية واللغات</div></div><button class="modal-close" onclick="closeSubModal('ines-edu')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">الإنجليزية-الفرنسية مع التربية</span><span class="spec-dur">3 سنوات</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-ines-econ"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">📊</div><div class="mh-title">الاقتصاد والإدارة</div></div><button class="modal-close" onclick="closeSubModal('ines-econ')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">الاقتصاد المالي</span><span class="spec-dur">3 سنوات</span></div><div class="spec-item"><span class="spec-ar">اقتصاد التنمية الريفية</span><span class="spec-dur">3 سنوات</span></div><div class="spec-item"><span class="spec-ar">الاقتصاد الدولي</span><span class="spec-dur">3 سنوات</span></div><div class="spec-item"><span class="spec-ar">المحاسبة</span><span class="spec-dur">3 سنوات</span></div><div class="spec-item"><span class="spec-ar">ريادة الأعمال والإدارة</span><span class="spec-dur">3 سنوات</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-ines-sci"><div class="modal-card"><div class="modal-hdr"><div><div class="mh-icon">🔬</div><div class="mh-title">العلوم التطبيقية</div></div><button class="modal-close" onclick="closeSubModal('ines-sci')">✕</button></div><div class="modal-body"><div class="spec-list"><div class="spec-item"><span class="spec-ar">العلوم المخبرية الطبية الحيوية</span><span class="spec-en">Biomedical Lab</span></div><div class="spec-item"><span class="spec-ar">التكنولوجيا الحيوية الغذائية</span><span class="spec-en">Food Biotechnology</span></div><div class="spec-item"><span class="spec-ar">التكنولوجيا الحيوية النباتية</span><span class="spec-en">Plant Biotechnology</span></div><div class="spec-item"><span class="spec-ar">الإحصاء التطبيقي للاقتصاد</span><span class="spec-en">Statistics for Economy</span></div></div></div><div class="modal-ftr"><div class="modal-cta">📱 واتساب 0792867643</div></div></div></div>
+<div class="sub-modal-overlay" id="submodal-ines-adv">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div><div class="mh-icon">⭐</div><div class="mh-title">مزايا جامعة INES</div><div class="mh-sub">INSTITUTE OF APPLIED SCIENCES – RUHENGERI</div></div>
+      <button class="modal-close" onclick="closeSubModal('ines-adv')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="adv-list">
+        <div class="adv-item"><span class="adv-icon">🔬</span><span class="adv-text">جامعة بحثية خاصة متخصصة في العلوم التطبيقية</span></div>
+        <div class="adv-item"><span class="adv-icon">🇬🇧</span><span class="adv-text">تدريس باللغة الإنجليزية بالكامل</span></div>
+        <div class="adv-item"><span class="adv-icon">🧪</span><span class="adv-text">مختبرات علمية وتقنية متطورة</span></div>
+        <div class="adv-item"><span class="adv-icon">💰</span><span class="adv-text">رسوم تبدأ من $500 / السنة</span></div>
+        <div class="adv-item"><span class="adv-icon">🏛️</span><span class="adv-text">تأسست عام 2003 – جامعة راسخة وذات سمعة قوية</span></div>
+        <div class="adv-item"><span class="adv-icon">🏔️</span><span class="adv-text">موقع رائع في موزانسي (روهينغيري) شمال رواندا</span></div>
+        <div class="adv-item"><span class="adv-icon">📐</span><span class="adv-text">6 كليات تشمل الهندسة، الطب، التكنولوجيا، القانون والاقتصاد</span></div>
+      </div>
+    </div>
+    <div class="modal-ftr"><div class="modal-cta">📱 للتسجيل: واتساب 0792867643</div></div>
+  </div>
+</div>
+
+
+<!-- ═══════════ STUDY IN RWANDA MODAL ═══════════ -->
+<div class="modal-overlay" id="modal-study-rw">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div><div class="mh-icon">🌍</div><div class="mh-title">تفاصيل الدراسة في رواندا</div><div class="mh-sub">STUDY IN RWANDA – COMPLETE GUIDE</div></div>
+      <button class="modal-close" onclick="closeModal('study-rw')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:rgba(82,183,136,0.08);border:1px solid rgba(82,183,136,0.25);border-radius:10px;padding:12px;margin-bottom:14px;text-align:center">
+        <div style="font-size:24px;margin-bottom:6px">🇷🇼</div>
+        <div style="color:var(--wh);font-size:clamp(12px,3.5vw,14px);font-weight:700;line-height:1.5">رواندا أصبحت وجهة دراسية مميزة في إفريقيا</div>
+        <div style="color:rgba(255,255,255,0.65);font-size:clamp(10px,2.8vw,12px);margin-top:4px">خاصة في مدينة <span style="color:var(--gl);font-weight:700">Kigali</span> عاصمة رواندا</div>
+      </div>
+      <div class="study-section">
+        <div class="study-section-hdr" onclick="toggleSection('advantages')">
+          <div class="study-section-hdr-title">⭐ مميزات الدراسة في رواندا</div>
+          <div class="study-section-arrow" id="arrow-advantages">▼</div>
+        </div>
+        <div class="study-section-body" id="body-advantages">
+          <div class="info-list" style="padding-top:8px">
+            <div class="info-item"><span class="info-bullet">✅</span><span class="info-text">الدراسة باللغة الإنجليزية</span></div>
+            <div class="info-item"><span class="info-bullet">✅</span><span class="info-text">رسوم دراسية منخفضة مقارنة بالدول الأخرى</span></div>
+            <div class="info-item"><span class="info-bullet">✅</span><span class="info-text">بيئة آمنة ونظيفة ومنظمة</span></div>
+            <div class="info-item"><span class="info-bullet">✅</span><span class="info-text">توفر تخصصات قوية (طب، IT، بزنس، هندسة)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="study-section">
+        <div class="study-section-hdr" onclick="toggleSection('requirements')">
+          <div class="study-section-hdr-title">📋 المتطلبات</div>
+          <div class="study-section-arrow" id="arrow-requirements">▼</div>
+        </div>
+        <div class="study-section-body" id="body-requirements">
+          <div class="info-list" style="padding-top:8px">
+            <div class="info-item"><span class="info-bullet">📄</span><span class="info-text">شهادة الثانوية العامة</span></div>
+            <div class="info-item"><span class="info-bullet">🛂</span><span class="info-text">جواز سفر ساري المفعول</span></div>
+            <div class="info-item"><span class="info-bullet">📸</span><span class="info-text">صورة شخصية</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ftr"><div class="modal-cta">📱 تواصل معنا: واتساب 0792867643</div></div>
+  </div>
+</div>
+
+
+<!-- ═══════════ OFFICE MODAL ═══════════ -->
+<div class="modal-overlay" id="modal-office">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div><div class="mh-icon">🏢</div><div class="mh-title">تفاصيل هذا المكتب</div><div class="mh-sub">STUDYING IN RWANDA OFFICE</div></div>
+      <button class="modal-close" onclick="closeModal('office')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="text-align:center;margin-bottom:14px;padding:14px;background:rgba(82,183,136,0.08);border:1px solid rgba(82,183,136,0.2);border-radius:12px">
+        <div style="font-size:26px;margin-bottom:6px">🎓</div>
+        <div style="font-family:'Oswald',sans-serif;color:var(--or);font-size:clamp(15px,4.5vw,18px);font-weight:700;line-height:1.4">ابدأ مستقبلك الدراسي في رواندا</div>
+        <div style="color:rgba(255,255,255,0.7);font-size:clamp(10px,2.8vw,12px);margin-top:6px;line-height:1.6">نحن مكتب متخصص في مساعدة الطلاب الدوليين للتقديم في أفضل الجامعات في رواندا</div>
+      </div>
+      <div class="services-toggle" onclick="toggleServices()">
+        <div class="services-toggle-title">📌 خدماتنا</div>
+        <div class="study-section-arrow" id="arrow-services">▼</div>
+      </div>
+      <div class="services-body" id="body-services">
+        <div class="info-list">
+          <div class="info-item"><span class="info-bullet">🎯</span><span class="info-text">التقديم على الجامعات المعترف بها</span></div>
+          <div class="info-item"><span class="info-bullet">🎯</span><span class="info-text">اختيار التخصص المناسب</span></div>
+          <div class="info-item"><span class="info-bullet">🎯</span><span class="info-text">استخراج القبول الجامعي</span></div>
+          <div class="info-item"><span class="info-bullet">🎯</span><span class="info-text">المساعدة في إجراءات الفيزا</span></div>
+          <div class="info-item"><span class="info-bullet">🎯</span><span class="info-text">توفير سكن طلابي مناسب</span></div>
+          <div class="info-item"><span class="info-bullet">🎯</span><span class="info-text">استقبال من المطار والإرشاد داخل Kigali</span></div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;margin-bottom:6px">
+        <div style="color:var(--go);font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;margin-bottom:8px">دليل الأيقونات في بوستات الجامعات</div>
+        <div class="icons-guide">
+          <div class="icon-guide-item">
+            <span class="ig-icon">📷</span>
+            <div class="ig-info">
+              <div class="ig-title">معرض الصور</div>
+              <div class="ig-desc">اضغط عليها لاستكشاف صور متنوعة للحرم الجامعي ومرافق الجامعة</div>
+            </div>
+          </div>
+          <div class="icon-guide-item">
+            <span class="ig-icon">💬</span>
+            <div class="ig-info">
+              <div class="ig-title">تواصل عبر واتساب</div>
+              <div class="ig-desc">اضغط عليها للتواصل المباشر مع مكتبنا عبر واتساب للاستفسار والتسجيل</div>
+            </div>
+          </div>
+          <div class="icon-guide-item">
+            <span class="ig-icon">🌐</span>
+            <div class="ig-info">
+              <div class="ig-title">الموقع الرسمي للجامعة</div>
+              <div class="ig-desc">اضغط عليها لفتح الموقع الرسمي للجامعة ومعرفة كافة التفاصيل</div>
+              <div class="ig-note">💡 إذا واجهتك مشكلة في اللغة، فعّل الترجمة التلقائية في متصفحك لفهم محتوى الموقع</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ftr">
+      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap">
+        <a href="https://wa.me/250792867643" target="_blank" style="color:var(--gl);text-decoration:none;font-weight:700;font-size:13px">💬 واتساب: 0792867643</a>
+        <span style="color:rgba(255,255,255,0.3)">|</span>
+        <a href="mailto:StudyinRwanda250@gmail.com" style="color:var(--gl);text-decoration:none;font-weight:700;font-size:13px">📧 StudyinRwanda250@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   Study in Rwanda – JavaScript
+   ═══════════════════════════════════════ */
+
+// ── Background image ──
+(function () {
+  const bg = document.getElementById('bgImg');
+  if (bg) bg.style.backgroundImage = "url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Kigali_City_view.jpg/1280px-Kigali_City_view.jpg')";
+})();
+
+// ── Modal functions ──
+function openModal(e, id) {
+  if (e) e.preventDefault();
+  document.getElementById('modal-' + id).classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  document.getElementById('modal-' + id).classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function openSubModal(e, id) {
+  if (e) e.preventDefault();
+  document.getElementById('submodal-' + id).classList.add('active');
+}
+
+function closeSubModal(id) {
+  document.getElementById('submodal-' + id).classList.remove('active');
+}
+
+// Close modals when clicking outside (overlay background)
+document.querySelectorAll('.modal-overlay,.sub-modal-overlay').forEach(function (o) {
+  o.addEventListener('click', function (e) {
+    if (e.target === this) {
+      this.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+});
+
+// ── Toggle collapsible sections ──
+function toggleSection(id) {
+  const body  = document.getElementById('body-' + id);
+  const arrow = document.getElementById('arrow-' + id);
+  if (!body) return;
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  if (arrow) arrow.classList.toggle('open', !isOpen);
+}
+
+// ── Toggle services panel ──
+function toggleServices() {
+  const body  = document.getElementById('body-services');
+  const arrow = document.getElementById('arrow-services');
+  if (!body) return;
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  if (arrow) arrow.classList.toggle('open', !isOpen);
+}
+
+</script>
+</body>
+</html>
